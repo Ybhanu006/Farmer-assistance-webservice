@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriSmart Pro | IoT Dashboard</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.15);
+            --glass-card: rgba(255, 255, 255, 0.85);
+            --text: #1a3c1e;
+            --accent: #2d6a4f;
+            --overlay: rgba(0, 0, 0, 0.2);
+        }
+
+        [data-theme="dark"] {
+            --glass: rgba(0, 0, 0, 0.4);
+            --glass-card: rgba(10, 25, 16, 0.9);
+            --text: #f1f8f4;
+            --accent: #74c69d;
+            --overlay: rgba(0, 0, 0, 0.6);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--overlay) url('https://images.unsplash.com/photo-1500382017468-9049fee74a62?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-blend-mode: overlay;
+            color: var(--text);
+            transition: 0.4s;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar Styling */
+        .glass-nav {
+            background: var(--glass-card) !important;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding: 12px 0;
+        }
+
+        .nav-link {
+            color: var(--text) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover { color: var(--accent) !important; }
+
+        /* Card Styling */
+        .glass-card {
+            background: var(--glass-card);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            transition: 0.3s ease;
+        }
+
+        .glass-card:hover { transform: translateY(-10px); }
+
+        .btn-action {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 20px;
+            font-weight: 600;
+        }
+
+        .icon-circle {
+            width: 55px; height: 55px;
+            background: rgba(45, 106, 79, 0.1);
+            color: var(--accent);
+            border-radius: 15px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 15px; font-size: 1.5rem;
+        }
+
+        /* Footer Styling */
+        footer {
+            background: var(--glass-card);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding: 40px 0 20px;
+            margin-top: auto;
+        }
+/* ===== Smooth Page Entry ===== */
+body {
+    background: var(--overlay) url('https://images.unsplash.com/photo-1500382017468-9049fee74a62?auto=format&fit=crop&w=1920&q=80');
+    animation: fadePage 0.8s ease-in-out;
+}
+@keyframes fadePage {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ===== Navbar Premium Glow ===== */
+.navbar {
+    transition: all 0.3s ease;
+}
+.navbar:hover {
+    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+}
+
+.navbar-brand {
+    transition: 0.3s;
+}
+.navbar-brand:hover {
+    text-shadow: 0 0 15px rgba(82,183,136,0.8);
+}
+
+/* ===== Card Premium Effects ===== */
+.glass-card {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Gradient border glow */
+.glass-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    padding: 1px;
+    background: linear-gradient(120deg, transparent, rgba(82,183,136,0.4), transparent);
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.glass-card:hover::before {
+    opacity: 1;
+}
+
+/* Hover elevation */
+.glass-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+
+/* ===== Icon Animation ===== */
+.icon-circle {
+    transition: all 0.4s ease;
+}
+.glass-card:hover .icon-circle {
+    transform: rotate(8deg) scale(1.15);
+    background: rgba(82, 183, 136, 0.2);
+}
+
+/* ===== Button Upgrade ===== */
+.btn-action {
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+}
+.btn-action:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(82,183,136,0.6);
+}
+
+/* ===== Weather Highlight ===== */
+#weather-box h2 {
+    font-size: 2.4rem;
+    font-weight: bold;
+    background: linear-gradient(45deg, #2d6a4f, #52b788);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ===== AI Result Card Effect ===== */
+#ai-result div {
+    animation: fadeInAI 0.5s ease;
+    border-radius: 12px;
+}
+
+/* ===== Floating Effect for Cards ===== */
+.glass-card {
+    animation: floatCard 6s ease-in-out infinite;
+}
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+/* ===== Scrollbar Premium ===== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #2d6a4f, #52b788);
+    border-radius: 10px;
+}
+
+/* ===== Footer Enhancement ===== */
+footer {
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.15);
+}
+
+footer a {
+    transition: 0.3s;
+}
+footer a:hover {
+    color: var(--accent) !important;
+    letter-spacing: 0.5px;
+}
+
+/* ===== Heading Glow ===== */
+header h1 {
+    text-shadow: 0 0 20px rgba(255,255,255,0.6),
+                 0 0 30px rgba(82,183,136,0.5);
+}
+
+/* ===== Responsive Improvements ===== */
+@media (max-width: 768px) {
+    .glass-card {
+        border-radius: 18px;
+    }
+    header h1 {
+        font-size: 2rem;
+    }
+}
+
+
+        #theme-toggle { cursor: pointer; font-size: 1.3rem; color: var(--accent); }
+    </style>
+</head>
+<body data-theme="light">
+
+    <script>
+        if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+
+    <nav class="navbar navbar-expand-lg fixed-top glass-nav">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-success" href="index.html">
+                <i class="fas fa-leaf me-2"></i>AGRISMART <span class="fw-light">PRO</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="market.html">Mandi Rates</a></li>
+                    <li class="nav-item"><a class="nav-link" href="diseases.html">Crop Health</a></li>
+                    <li class="nav-item"><a class="nav-link" href="schemes.html">Govt Schemes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact%20.html">Support</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-moon me-4" id="theme-toggle" onclick="toggleTheme()"></i>
+                    <a href="login.html" onclick="sessionStorage.clear()" class="btn btn-outline-danger btn-sm fw-bold rounded-pill px-3">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top: 120px; padding-bottom: 60px;">
+        <header class="text-center mb-5 text-white">
+            <h1 class="display-4 fw-bold">Namaste, <span id="farmer-name">Explorer</span>!</h1>
+            <p class="lead">Your Smart Assistant for High-Yield Farming</p>
+        </header>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="glass-card p-4 text-center h-100">
+                    <div class="icon-circle"><i class="fas fa-cloud-sun"></i></div>
+                    <h4>Live Climate</h4>
+                    <div id="weather-box" class="py-3">
+                        <div class="spinner-border text-success" role="status"></div>
+                    </div>
+                    <p class="small opacity-75">Vijayawada, Andhra Pradesh</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="glass-card p-4 text-center h-100">
+                    <div class="icon-circle"><i class="fas fa-robot"></i></div>
+                    <h4>Smart Advisor</h4>
+                    <select id="soilType" class="form-select mb-3 rounded-pill border-success shadow-sm">
+                        <option value="Black">Black Soil</option>
+                        <option value="Red">Red Soil</option>
+                        <option value="Alluvial">Alluvial Soil</option>
+                    </select>
+                    <button class="btn btn-action w-100 mb-2" onclick="getAIAdvice()">Get Recommendation</button>
+                    <div id="ai-result" class="mt-3"></div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="glass-card p-4 text-center h-100">
+                    <div class="icon-circle"><i class="fas fa-store"></i></div>
+                    <h4>Market Rates</h4>
+                    <div class="py-3 small">
+                        <div class="d-flex justify-content-between px-3 mb-2">
+                            <span>Paddy</span> <span class="fw-bold">₹2180/qtl</span>
+                        </div>
+                        <div class="d-flex justify-content-between px-3">
+                            <span>Red Chilli</span> <span class="fw-bold">₹19500/qtl</span>
+                        </div>
+                    </div>
+                    <a href="market.html" class="btn btn-outline-success rounded-pill w-100 mt-2">Open Mandi List</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold text-success mb-3">AgriSmart Pro</h5>
+                    <p class="small opacity-75">Empowering farmers with IoT and AI-driven insights to maximize crop yield and market profit.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="market.html" class="text-decoration-none text-muted">Market Prices</a></li>
+                        <li><a href="diseases.html" class="text-decoration-none text-muted">Disease Identification</a></li>
+                        <li><a href="schemes.html" class="text-decoration-none text-muted">PM-Kisan Schemes</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold mb-3">Contact Support</h5>
+                    <p class="small text-muted mb-1"><i class="fas fa-envelope me-2"></i> support@agrismart.com</p>
+                    <p class="small text-muted"><i class="fas fa-phone me-2"></i> +91 000000000</p>
+                </div>
+            </div>
+            <hr class="opacity-10">
+            <div class="text-center small opacity-50">
+                &copy; 2026 AgriSmart Web Service. Designed for Smart Agriculture.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('theme-toggle');
+            if (body.getAttribute('data-theme') === 'light') {
+                body.setAttribute('data-theme', 'dark');
+                icon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                body.setAttribute('data-theme', 'light');
+                icon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        document.getElementById('farmer-name').innerText = params.get('user') || "Farmer";
+
+        async function fetchWeather() {
+            setTimeout(() => {
+                document.getElementById('weather-box').innerHTML = `
+                    <h2 class="mb-0 fw-bold">31°C</h2>
+                    <p class="mb-1">Clear Sky</p>
+                    <span class="badge bg-success">Humidity: 62%</span>
+                `;
+            }, 1000);
+        }
+
+        function getAIAdvice() {
+            const soil = document.getElementById('soilType').value;
+            const res = document.getElementById('ai-result');
+            const month = new Date().getMonth();
+            let season = (month >= 5 && month <= 9) ? "Kharif" : (month >= 10 || month <= 2) ? "Rabi" : "Zaid";
+
+            let crop = (season === "Kharif") ? (soil === 'Black' ? "Cotton" : "Paddy") : 
+                       (season === "Rabi") ? (soil === 'Black' ? "Bengal Gram" : "Wheat") : "Vegetables";
+
+            res.innerHTML = `
+                <div class="p-2 rounded-3 border border-success" style="background: rgba(45, 106, 79, 0.05);">
+                    <span class="badge bg-success mb-1">${season} Season</span>
+                    <p class="mb-0 fw-bold text-success">${crop}</p>
+                </div>`;
+        }
+        fetchWeather();
+    </script>
+</body>
+</html>

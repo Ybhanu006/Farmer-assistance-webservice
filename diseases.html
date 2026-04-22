@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Identification | AgriSmart</title>
+
+    <!-- Bootstrap + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* 🌾 Background Image */
+        body {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* White overlay container */
+        .main-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .disease-card img {
+            height: 200px;
+            object-fit: cover;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        .badge-danger {
+            background-color: #d32f2f;
+        }
+
+        /* Hover effect */
+        .card:hover {
+            transform: scale(1.03);
+            transition: 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-dark bg-success shadow">
+    <div class="container">
+        <a class="navbar-brand" href="index.html">
+            <i class="fas fa-arrow-left me-2"></i> Back to Dashboard
+        </a>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container my-5 main-container">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Crop Disease Gallery</h2>
+        <p class="text-muted">Identify common pests and diseases affecting your crops.</p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Paddy -->
+        <div class="col-md-4">
+            <div class="card disease-card border-0 shadow-sm h-100">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSn7EYCkj1MW1DBmlDZDILrDRhqhqkcYCWzhg&s" alt="Leaf Blast">
+                <div class="card-body">
+                    <span class="badge badge-danger mb-2">Paddy</span>
+                    <h5 class="fw-bold">Leaf Blast</h5>
+                    <p class="small text-muted">Diamond-shaped spots with gray centers on leaves.</p>
+                    <button class="btn btn-outline-success btn-sm w-100" data-bs-toggle="modal" data-bs-target="#blastModal">View Cure</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cotton -->
+        <div class="col-md-4">
+            <div class="card disease-card border-0 shadow-sm h-100">
+                <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=500&q=80" alt="Bollworm">
+                <div class="card-body">
+                    <span class="badge badge-danger mb-2">Cotton</span>
+                    <h5 class="fw-bold">American Bollworm</h5>
+                    <p class="small text-muted">Larvae feeding on cotton plants.</p>
+                    <button class="btn btn-outline-success btn-sm w-100" data-bs-toggle="modal" data-bs-target="#bollwormModal">View Cure</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chili -->
+        <div class="col-md-4">
+            <div class="card disease-card border-0 shadow-sm h-100">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNOelKzAS7CCiYKlGMz7LsfgNQm8lSgSDOlQ&s" alt="Leaf Curl">
+                <div class="card-body">
+                    <span class="badge badge-danger mb-2">Chili</span>
+                    <h5 class="fw-bold">Leaf Curl Virus</h5>
+                    <p class="small text-muted">Leaves curl upward and stunt growth.</p>
+                    <button class="btn btn-outline-success btn-sm w-100" data-bs-toggle="modal" data-bs-target="#leafCurlModal">View Cure</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- MODALS -->
+
+<!-- Leaf Blast -->
+<div class="modal fade" id="blastModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">Leaf Blast Cure</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <ul>
+                    <li>Use Tricyclazole 75 WP @ 0.6 g/liter.</li>
+                    <li>Avoid excessive Nitrogen fertilizer.</li>
+                    <li>Maintain proper water level.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bollworm -->
+<div class="modal fade" id="bollwormModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">American Bollworm Cure</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <ul>
+                    <li>Spray Neem oil (5 ml/liter).</li>
+                    <li>Use Spinosad or Emamectin Benzoate.</li>
+                    <li>Install pheromone traps.</li>
+                    <li>Remove infected parts.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Leaf Curl -->
+<div class="modal fade" id="leafCurlModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">Leaf Curl Virus Cure</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <ul>
+                    <li>Control whiteflies using Imidacloprid.</li>
+                    <li>Remove infected plants.</li>
+                    <li>Use resistant varieties.</li>
+                    <li>Maintain field hygiene.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

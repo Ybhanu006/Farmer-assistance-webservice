@@ -1,0 +1,132 @@
+/* Import Modern Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --agri-dark: #1b5e20;
+    --agri-primary: #2e7d32;
+    --agri-success: #4caf50;
+    --agri-light: #f1f8e9;
+    --accent: #ffa000;
+    --white: #ffffff;
+    --shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8faf9;
+    color: #333;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar for a modern look */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--agri-primary);
+    border-radius: 10px;
+}
+
+/* Navbar Tweaks */
+.navbar {
+    padding: 1rem 0;
+    transition: all 0.3s ease;
+}
+
+.nav-link {
+    font-weight: 500;
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--agri-primary) !important;
+}
+
+/* Header/Hero Section Fix */
+header {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Custom Card Styling - Overriding Bootstrap for better design */
+.card {
+    border: none !important;
+    border-radius: 20px !important;
+    background: var(--white);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(46, 125, 50, 0.15) !important;
+}
+
+/* Icon Circle Styling */
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    background: var(--agri-light);
+    color: var(--agri-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 20px;
+    transition: 0.3s;
+}
+
+.card:hover .icon-circle {
+    background: var(--agri-primary);
+    color: var(--white);
+}
+
+/* Button Refinement */
+.btn-success {
+    background-color: var(--agri-primary) !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 12px 25px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 15px rgba(46, 125, 50, 0.2) !important;
+}
+
+.btn-success:hover {
+    background-color: var(--agri-dark) !important;
+    transform: scale(1.02);
+}
+
+/* Footer Design */
+footer {
+    background: var(--agri-dark);
+    color: rgba(255,255,255,0.9);
+    padding: 60px 0 30px;
+}
+
+footer h5 {
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+footer hr {
+    border-color: rgba(255,255,255,0.1);
+    margin: 30px 0;
+}
+
+/* Mobile Responsiveness Fixes */
+@media (max-width: 768px) {
+    header {
+        padding: 60px 0 !important;
+    }
+    
+    .display-4 {
+        font-size: 2.5rem;
+    }
+}
